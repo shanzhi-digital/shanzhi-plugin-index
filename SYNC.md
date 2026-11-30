@@ -1,5 +1,19 @@
 # 插件同步记录
 
+## 2026-11-29：登记通用查询结果图表 0.10.3
+
+新增 `@local/datahub-echarts` `0.10.3`，安装来源固定到 Gitee `main` 分支上的提交 `645d90b4acb3da2ec7e4957075fdb4cbe3a04690`，路径 `plugins/datahub-echarts`。`publishTimestamp` 为该提交的 committer 时间 `2026-11-29T18:30:39-08:00`（Unix 秒 `1796005839`）。旧版本 `0.10.2`、`0.10.1`、`0.10.0`、`0.7.0` 保留原提交，插件主页改指新提交。
+
+- 通用查询结果图表 `0.10.3`：同一回合存在多个可展示表格来源、且调用 `query_result_chart` 未传或传错 `sourceCallId` 时，改为返回结构化无损 JSON 候选清单（`kind: "query-result-chart-candidates"`、`rendered: false`），不再以 `Error` 报错飘红；每个候选附带顺序号、调用 ID、工具名、查询条件摘要、已加载行数（分页时含总行数）、前 8 个列名、首行预览及是否已渲染标记，方便区分同名工具的多次查询（如多次 `sales_query_projects`）。同步对 `-0` 做归零处理并校验可选 `datasourceId` 类型。
+
+### 本次实际验证
+
+- 使用宿主 `0.2.2-rc.5` 所带官方 `parseMarketIndex` 校验完整索引（7 个插件、23 个版本），通过；`marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#645d90b4acb3da2ec7e4957075fdb4cbe3a04690&path:/plugins/datahub-echarts`。
+- 在禁用 Git 凭据助手、全局/系统 Git 配置和代理的临时环境中，从 Gitee 匿名检出提交 `645d90b4acb3da2ec7e4957075fdb4cbe3a04690` 的 `plugins/datahub-echarts`，核对包名 `@local/datahub-echarts`、版本 `0.10.3`、`dsh.bundle.patch`、`files` 清单及 `README.md` 均齐全，确认 `results.js` 包含非报错候选清单逻辑。
+- 插件源码测试：`node --check index.js core.js results.js client.js` 通过，`core.test.js`、`results.test.js`、`build/event-projection.test.js` 共 30 项全部通过，`node build/smoke.mjs` 及直接加载 `client.js` 校验候选清单不产生空卡片均通过（`export.test.js` 需要独立构建依赖，未运行）。
+
+未验证：从「发现」页经 Gitee 安装与真模型在多表对话中的端到端调用效果。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+
 ## 2026-11-26：登记问数增强 0.1.3
 
 仅新增 `@local/datahub-query-enhance` `0.1.3`，安装来源为 `https://gitee.com/groundhogtang/shanzhi-plugin.git`，固定提交 `beac1e65a95e61472f6d3c4ea6e0c3b4d8959f51`，路径 `plugins/datahub-query-enhance`。`publishTimestamp` 使用该 GitHub 发布提交的 committer 时间（Unix 秒 `1795682304`），主页同步指向该提交；历史版本 `0.1.2`、`0.1.1` 及其他插件条目不变。

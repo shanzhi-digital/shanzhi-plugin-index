@@ -55,7 +55,7 @@
       },
       "icon": "icons/datahub-echarts.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/2198ed52818d57ed499630516fd641cabfd92d09/plugins/datahub-echarts",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/645d90b4acb3da2ec7e4957075fdb4cbe3a04690/plugins/datahub-echarts",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/datahub-echarts"
@@ -66,6 +66,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.10.3",
+          "publishTimestamp": 1796005839,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "645d90b4acb3da2ec7e4957075fdb4cbe3a04690",
+            "path": "plugins/datahub-echarts"
+          },
+          "engines": {}
+        },
         {
           "version": "0.10.2",
           "publishTimestamp": 1795595603,
