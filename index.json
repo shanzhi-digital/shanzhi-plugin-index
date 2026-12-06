@@ -417,7 +417,7 @@
       },
       "icon": "icons/echomind.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/4c6ba4c29b8d65362ac739bfeb6579cd3b101110/plugins/echomind",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/8de1577b19d2aa5f6ef278804f54785f6876e4d2/plugins/echomind",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/echomind"
@@ -428,6 +428,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796553421,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "8de1577b19d2aa5f6ef278804f54785f6876e4d2",
+            "path": "plugins/echomind"
+          },
+          "engines": {}
+        },
         {
           "version": "0.2.0",
           "publishTimestamp": 1796396726,
