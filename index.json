@@ -484,6 +484,39 @@
           "engines": {}
         }
       ]
+    },
+    {
+      "name": "@local/kaneo",
+      "title": { "en": "Kaneo R&D Board", "zh": "研发看板（Kaneo）" },
+      "description": {
+        "en": "Connects to the Kaneo R&D board through browser device authorization or personal API Key (multiple accounts, default server http://49.234.186.241:3245): create and update projects (subtasks folded under parent cards by default), create/edit requirements and bugs with acceptance checklists, upload local images and attachments, confirmation-guarded task deletion, team progress and PM alerts, server-hosted GitLab/Gitee/GitHub repo activity and diff checks, and period delivery statistics with chart support. Includes 4 built-in skills.",
+        "zh": "通过浏览器设备授权或个人 API Key 连接 Kaneo 研发看板（支持多账户，默认地址 http://49.234.186.241:3245），提供新建/修改项目（默认收拢子任务）、录需求/提 Bug/拆验收子任务、上传本地图片与附件、高危删除二次确认卡片、团队进展与催 PM 预警、经服务端托管读取私有 GitLab/Gitee/GitHub 代码仓动态与 Diff 核验，以及按周期统计需求/Bug 交付并联动图表展示；内置 4 个业务 skill。"
+      },
+      "icon": "icons/kaneo.svg",
+      "author": "Shanzhi Digital",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/5ff3025aff5c643c0d636bef996b73389192e1be/plugins/kaneo",
+      "repository": {
+        "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+        "directory": "plugins/kaneo"
+      },
+      "metadata": {
+        "category": "development",
+        "keywords": ["kaneo", "kanban", "requirements", "bug", "git", "gitlab", "gitee", "github", "skill", "研发", "看板", "需求", "缺陷", "进度", "统计"],
+        "labels": ["shanzhi", "public-source", "listing-only"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796712239,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "5ff3025aff5c643c0d636bef996b73389192e1be",
+            "path": "plugins/kaneo"
+          },
+          "engines": {}
+        }
+      ]
     }
   ]
 }

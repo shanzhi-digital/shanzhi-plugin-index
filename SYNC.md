@@ -1,5 +1,29 @@
 # 插件同步记录
 
+## 2026-12-08：登记研发看板（Kaneo）0.1.0
+
+新增插件 `@local/kaneo` `0.1.0`（图标 `icons/kaneo.svg`），安装来源固定到 Gitee `main` 分支上的提交 `5ff3025aff5c643c0d636bef996b73389192e1be`（合并 `wzx/kaneo` 的提交；插件目录内容与功能提交 `6566ddc` 相同），路径 `plugins/kaneo`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-07T22:43:59-08:00`（Unix 秒 `1796712239`）。
+
+- 研发看板（Kaneo）`0.1.0`：
+  - 支持浏览器设备授权（OAuth2 Device Flow）与个人 API Key 多账户连接 Kaneo，默认服务器地址预置为 `http://49.234.186.241:3245`，凭据以宿主合法的 `kind: "grant"` 格式隔离存于宿主凭据库（界面与模型工具永不回显明文）；
+  - 提供 11 个模型工具与 4 个内置 skill：`kaneo_config`、`kaneo_workspace`、`kaneo_create_project`（默认 `includeSubtasks: false` 将子任务收拢在父任务卡片内）、`kaneo_update_project`、`kaneo_tasks`、`kaneo_create_task`（支持一次拆分验收子任务与上传本地图片/附件）、`kaneo_upload_attachment`（本地图片内联预览与文档附件上传）、`kaneo_update_task`（先读后写返回字段前后对照）、`kaneo_delete_task`（物理隔离在宿主 RPC 的二次确认卡片）、`kaneo_check_progress`（团队每日进展与催 PM 预警、经 `/progress-sync` 服务端代理免本机 Token 读取私有 GitLab/Gitee/GitHub 仓动态与分支 Diff）、`kaneo_stats`（按周期统计需求与 Bug 交付并联动 `@local/datahub-echarts` 出图）。
+
+### 本次实际验证
+
+- **官方校验**：使用宿主 `0.2.2-rc.5` 所带的官方 `parseMarketIndex` 校验完整索引（8 个插件、27 个版本），通过；`git diff --check` 通过。
+  - 校验器取自本机 `DeepSeek Harness.app` 的 `app.asar` 内的 `@deepseek-ai/dsh-plugin-market-index` `0.2.2-rc.5`。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#5ff3025aff5c643c0d636bef996b73389192e1be&path:/plugins/kaneo`。
+- **匿名检出**：在禁用 Git 凭据助手、全局/系统 Git 配置和代理的临时环境中，从 Gitee 匿名浅克隆该提交，核对结果：
+  - 包名 `@local/kaneo`，版本 `0.1.0`；
+  - `files` 清单里的 18 项声明齐全，4 个 skill 齐全；
+  - 插件目录的 Markdown 和 JSON 中没有「DeepSeek Harness」；
+  - 在匿名检出目录运行 `npm test`，29/29 通过。
+- **线上与桌面实测**：本机桌面端已实机验证连接 `http://49.234.186.241:3245`、新建项目与任务、删除二次确认卡、联动图表出图、`/progress-sync` 穿透读取私有 GitLab 仓库提交，以及线上 `kaneo-s3` 预签名上传与 `/api/asset/:id` 下载闭环。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装 `0.1.0`（Pages 生效后需核对）；
+- 在 Windows 实机上的安装与文件上传表现。
+
 ## 2026-12-08：登记问数增强 0.1.4
 
 - 仅新增 `@local/datahub-query-enhance` `0.1.4`。Gitee 安装源固定到提交 `3d830fba9afc32cc13fe04e46e900b191ceeea60` 的 `plugins/datahub-query-enhance`，时间戳 `1796700549` 为源码提交时间；旧版本来源保持不变。
