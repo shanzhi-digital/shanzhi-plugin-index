@@ -1,5 +1,10 @@
 # 插件同步记录
 
+## 2026-12-08：登记问数增强 0.1.4
+
+- 仅新增 `@local/datahub-query-enhance` `0.1.4`。Gitee 安装源固定到提交 `3d830fba9afc32cc13fe04e46e900b191ceeea60` 的 `plugins/datahub-query-enhance`，时间戳 `1796700549` 为源码提交时间；旧版本来源保持不变。
+- 支持按 AIReady 当前度量开关显示可信状态，保留 DataHub 路径。自动化 32 项通过，2 项已安装桌面包专项未运行。公开 Gitee 来源在 DSH `0.2.3-alpha.3` 的独立 Web profile 验证安装、成功加入组合配置及卸载。
+
 ## 2026-12-06：登记 EchoMind 会议纪要 0.2.1
 
 新增 `@local/echomind` `0.2.1`，安装来源固定到 Gitee `main` 分支上的提交 `8de1577b19d2aa5f6ef278804f54785f6876e4d2`，路径 `plugins/echomind`。该提交合并了 `wzx/echomind-021`，插件目录内容与该分支最后一个提交 `111ea31` 相同。`publishTimestamp` 为该提交的 committer 时间 `2026-12-06T02:37:01-08:00`（Unix 秒 `1796553421`）。旧版本 `0.2.0`、`0.1.1`、`0.1.0` 保留原提交，插件主页改指新提交。
