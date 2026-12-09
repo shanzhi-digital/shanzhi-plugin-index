@@ -1,5 +1,24 @@
 # 插件同步记录
 
+## 2026-12-09：登记研发看板（Kaneo）0.1.1
+
+新增 `@local/kaneo` `0.1.1`，安装来源固定到 Gitee `main` 分支上的提交 `71cf107377498b5ee2643354e98fdbe4f1d04682`（合并 `wzx/kaneo` 的提交；插件目录内容与功能提交 `2d89be6` 相同），路径 `plugins/kaneo`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-09T00:03:02-08:00`（Unix 秒 `1796803382`）。历史版本 `0.1.0` 保留原提交 `5ff3025aff5c643c0d636bef996b73389192e1be`，插件主页改指新提交。
+
+- 研发看板（Kaneo）`0.1.1`：
+  - **需求文档 AI 提取功能清单（先确认再入库）**：在系统提示词、内置 `kaneo-manage-requirements` Skill 与 `kaneo_create_task` 说明中规范需求文档录入流程——AI 先通读文档提炼具体、可验收的功能清单展示给用户确认，确认后再一键入库（单次子任务上限由 20 提升至 50 条）并归档原文档与参考图；
+  - **Bug 5 项必填强校验与多图直存不解读**：在 `kaneo_create_task` 代码层对 `itemType="bug"` 强制校验 5 项必填字段（产品名、Bug 描述、图片至少 1 张支持多图最多 20 张、有效优先级、指定人员），缺任一项拒绝建单并返回含真实产品/成员候选的 `kaneo-missing-fields` 供 AI 一次性反问补齐；在建单前预读校验本地图片防产生无图空 Bug，并明确禁止对 Bug 截图调用看图/OCR 解读。
+
+### 本次实际验证
+
+- **官方校验**：使用宿主 `0.2.2-rc.5` 所带的官方 `parseMarketIndex` 校验完整索引（8 个插件、28 个版本），通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#71cf107377498b5ee2643354e98fdbe4f1d04682&path:/plugins/kaneo`。
+- **匿名检出**：在禁用 Git 凭据助手、全局/系统 Git 配置和代理的临时环境中，从 Gitee 匿名浅克隆该提交，核对包名 `@local/kaneo`、版本 `0.1.1`、Markdown/JSON 无「DeepSeek Harness」、运行 `npm test` 30/30 通过。
+- **本机桌面端安装**：已通过 `dsh plugin --profile desktop add` 实机安装 `local-kaneo-0.1.1.tgz`。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装 `0.1.1`；
+- 在 Windows 实机上的安装与多图上传表现。
+
 ## 2026-12-08：登记研发看板（Kaneo）0.1.0
 
 新增插件 `@local/kaneo` `0.1.0`（图标 `icons/kaneo.svg`），安装来源固定到 Gitee `main` 分支上的提交 `5ff3025aff5c643c0d636bef996b73389192e1be`（合并 `wzx/kaneo` 的提交；插件目录内容与功能提交 `6566ddc` 相同），路径 `plugins/kaneo`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-07T22:43:59-08:00`（Unix 秒 `1796712239`）。
