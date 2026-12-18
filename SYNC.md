@@ -1,5 +1,26 @@
 # 插件同步记录
 
+## 2026-12-18：登记公文模板写作 0.1.0
+
+新增插件 `@local/gongwen-template` `0.1.0`（图标 `icons/gongwen-template.svg`），安装来源固定到 Gitee `main` 分支上的提交 `1d9852ddd059ab7a81c5673f81e493c67315ca66`（合并 `wzx/gongwen-template` 的提交；插件目录内容与功能提交 `8d15e66` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-18T04:24:57-08:00`（Unix 秒 `1797596697`）。
+
+- 公文模板写作 `0.1.0`：
+  - **纯 Node.js 零外部依赖 OOXML 引擎**：支持 A 类显式标签（`{{字段}}`、内容控件）、B 类真实红头文件/历史范文（含分散对齐红头、双行大标题、同行发文字号+签发人、动态页码、附注与版记）与 C 类固定单元格表单；本机编译清理旧正文、批注、修订、隐藏属性与未勾选图片（所有图片默认剥离防公章误传），产出干净母版且不留存来样；
+  - **复用小智办公 AIReady 设备会话与云端个人模板库**：通过宿主 `deepseekAccount` 连接 AIReady `/api/client/gongwen-templates` 个人模板薄存储接口（在线唯一权威真源、断网直接报错、乐观锁防覆盖），生成的公文成品与写作任务仅存本机绝不上传云端；
+  - **面向本地中小模型的 4 工具与核对卡闭环**：提供 `gwt_import`、`gwt_list`、`gwt_prepare`、`gwt_render` 四个极简工具与 1 个内置 skill；发文字号/日期等受限字段在工具层硬锁仅允许人工填写；缺项自动暂存正文并弹出写作补充核对卡，支持字段增量与正文重渲及完整结构/残留自检。
+
+### 本次实际验证
+
+- **官方校验**：使用本机客户端内置的 `@deepseek-ai/dsh-plugin-market-index` `0.3.0-rc.4` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、30 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#1d9852ddd059ab7a81c5673f81e493c67315ca66&path:/plugins/gongwen-template`。
+- **源码同步与自动化测试**：已将 `1d9852ddd059ab7a81c5673f81e493c67315ca66` 推送至 GitHub 与 Gitee（`groundhogtang/shanzhi-plugin`，网页跳转 `shanzhi_ai/shanzhi-plugin` 返回 200）；核对包名 `@local/gongwen-template`、版本 `0.1.0`、Markdown/JSON 无内部宿主框架英文名；运行 `node --check client.js`、`npm test` **54/54 通过**、`npm pack` 产出 `local-gongwen-template-0.1.0.tgz`（18 文件、零外部依赖）；10 份真实客户红头 `.docx` 样板全链路解析/编译/预览/渲染通过（2 份旧 `.doc` 按约定提示另存）。
+- **本机桌面端安装**：已通过 `dsh plugin --profile desktop add` 实机安装 `local-gongwen-template-0.1.0.tgz`。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 本次匿名 HTTPS `git clone https://gitee.com/groundhogtang/shanzhi-plugin.git` 返回 401（需核对 Gitee 仓库匿名克隆策略）；
+- 从「发现」页刷新后经 Gitee 索引全新安装 `0.1.0`；
+- 与 Gamma 上线后的 AIReady `V29.31` 后端及自部署 `qwen4-35b` 的真机端到端联调、Windows 实机与 Word/WPS 视觉分页验收。
+
 ## 2026-12-17：登记履约无忧 0.4.1
 
 新增 `@local/contract-sure` `0.4.1`，安装来源固定到 Gitee `main` 分支上的提交 `758d74e500720ad93b75e557092ab9164e426784`（合并 `wzx/contract-sure-default-server` 的提交；插件目录内容与功能提交 `88a4daf` 相同），路径 `plugins/contract-sure`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-17T19:18:00-08:00`（Unix 秒 `1797563880`）。历史版本 `0.4.0`、`0.3.1`、`0.3.0`、`0.2.1`、`0.2.0` 保留原提交，插件主页改指新提交。
