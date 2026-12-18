@@ -280,12 +280,12 @@
       "name": "@local/contract-sure",
       "title": { "en": "Contract Sure", "zh": "履约无忧" },
       "description": {
-        "en": "Connects to the Contract Sure compliance system through browser authorization (multiple accounts, revocable): contract PDF/scan recognition with verification cards, transaction reconciliation, dashboard trends and original document preview, plus 5 built-in skills (contract import and risk analysis, payment follow-up, reconciliation, monthly report, risk review). Requires a Contract Sure server that supports plugin authorization.",
-        "zh": "通过浏览器授权连接履约无忧合同履约系统（支持多账户、可吊销），提供合同 PDF/扫描件识别核对卡、三流流水对账、履约看板趋势与原件预览，内置导入分析合同、回款跟进、三流核对、履约月报、风险排查 5 个 skill；需履约系统升级到支持插件授权的版本。"
+        "en": "Connects to the Contract Sure compliance system through browser authorization (multiple accounts, revocable, default server http://132.232.203.59:7003/api/v1): contract PDF/scan recognition with verification cards, transaction reconciliation, dashboard trends and original document preview, plus 5 built-in skills (contract import and risk analysis, payment follow-up, reconciliation, monthly report, risk review). Requires a Contract Sure server that supports plugin authorization.",
+        "zh": "通过浏览器授权连接履约无忧合同履约系统（支持多账户、可吊销，默认地址 http://132.232.203.59:7003/api/v1），提供合同 PDF/扫描件识别核对卡、三流流水对账、履约看板趋势与原件预览，内置导入分析合同、回款跟进、三流核对、履约月报、风险排查 5 个 skill；需履约系统升级到支持插件授权的版本。"
       },
       "icon": "icons/contract-sure.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/8b77f0f702d8b07afc1e6283d1a709ea47d3ad70/plugins/contract-sure",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/758d74e500720ad93b75e557092ab9164e426784/plugins/contract-sure",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/contract-sure"
@@ -296,6 +296,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.4.1",
+          "publishTimestamp": 1797563880,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "758d74e500720ad93b75e557092ab9164e426784",
+            "path": "plugins/contract-sure"
+          },
+          "engines": {}
+        },
         {
           "version": "0.4.0",
           "publishTimestamp": 1795599531,

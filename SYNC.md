@@ -1,5 +1,22 @@
 # 插件同步记录
 
+## 2026-12-17：登记履约无忧 0.4.1
+
+新增 `@local/contract-sure` `0.4.1`，安装来源固定到 Gitee `main` 分支上的提交 `758d74e500720ad93b75e557092ab9164e426784`（合并 `wzx/contract-sure-default-server` 的提交；插件目录内容与功能提交 `88a4daf` 相同），路径 `plugins/contract-sure`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-17T19:18:00-08:00`（Unix 秒 `1797563880`）。历史版本 `0.4.0`、`0.3.1`、`0.3.0`、`0.2.1`、`0.2.0` 保留原提交，插件主页改指新提交。
+
+- 履约无忧 `0.4.1`：
+  - **预置线上默认后台地址**：将 `DEFAULT_CONFIG.serverUrl` 从 `http://localhost:8081/api/v1` 调整为 `http://132.232.203.59:7003/api/v1`（OCR 默认地址维持 `https://api.deepseek.com/v1/tools/ocr` 不变），同步更新连接错误提示示例、设置页输入框占位符与 README，并补充全新无配置文件时的默认地址单测。
+
+### 本次实际验证
+
+- **官方校验**：使用本机 `DeepSeek Harness.app`（`0.3.0-rc.3`）内置的 `@deepseek-ai/dsh-plugin-market-index` `0.3.0-rc.3` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（8 个插件、29 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#758d74e500720ad93b75e557092ab9164e426784&path:/plugins/contract-sure`。
+- **匿名检出**：在禁用 Git 凭据助手、全局/系统 Git 配置和代理的临时环境中，从 Gitee 匿名浅克隆该提交，核对包名 `@local/contract-sure`、版本 `0.4.1`、Markdown/JSON 无「DeepSeek Harness」、运行 `node --check client.js` 与 `npm test` 103/103 全部通过。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装 `0.4.1`；
+- 在 Windows 实机上的安装表现。
+
 ## 2026-12-09：登记研发看板（Kaneo）0.1.1
 
 新增 `@local/kaneo` `0.1.1`，安装来源固定到 Gitee `main` 分支上的提交 `71cf107377498b5ee2643354e98fdbe4f1d04682`（合并 `wzx/kaneo` 的提交；插件目录内容与功能提交 `2d89be6` 相同），路径 `plugins/kaneo`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-09T00:03:02-08:00`（Unix 秒 `1796803382`）。历史版本 `0.1.0` 保留原提交 `5ff3025aff5c643c0d636bef996b73389192e1be`，插件主页改指新提交。
