@@ -434,12 +434,12 @@
       "name": "@local/echomind",
       "title": { "en": "EchoMind Meeting Minutes", "zh": "EchoMind 会议纪要" },
       "description": {
-        "en": "Connects to EchoMind via Feishu browser authorization (multiple accounts, revocable): local dual-track real-time recording, offline speech transcription and speaker voiceprint recognition, evidence-grounded meeting minutes with manual editing and dual-track audio playback, paged long-meeting transcripts with cross-page evidence jumps and recording marks, todo confirmation cards for Feishu tasks (regenerating minutes does not create duplicate tasks), and DataHub meeting-minutes knowledge base sync. 5 built-in skills (live meeting, review and push, search and trace, import audio, cross-system follow-up). Requires native capture/transcribe components and local offline speech models.",
-        "zh": "通过飞书浏览器授权连接 EchoMind（支持多账户、可吊销），提供本机双轨实时录音、离线语音转写与声纹识别、带出处结构化纪要（可人工修订）与时间轴双轨原声回放、长会议逐字稿分页与跨页出处定位、录音重点标记、待办确认卡片推送飞书任务（重新生成纪要不重复建任务）及 DataHub 会议纪要知识库同步；内置实时会议、纪要审阅推飞书、原话检索溯源、外部音频导入、跨系统跟进 5 个 skill；首次使用需就绪本机录音/转写组件与离线语音模型。"
+        "en": "Connects to EchoMind via Feishu browser authorization (multiple accounts, revocable): zero-config official runtime and domestic-accelerated speech model downloads, local dual-track real-time recording with system-audio warnings, offline speech transcription and speaker voiceprint recognition, evidence-grounded meeting minutes with manual editing and dual-track audio playback, paged long-meeting transcripts with cross-page evidence jumps and recording marks, persistent recovery across restarts, company-scoped data isolation, todo confirmation cards for Feishu tasks (regenerating minutes does not create duplicate tasks), and DataHub meeting-minutes knowledge base sync. 5 built-in skills (live meeting, review and push, search and trace, import audio, cross-system follow-up).",
+        "zh": "通过飞书浏览器授权连接 EchoMind（支持多账户、可吊销、按公司隔离会议数据），开箱一键下载官方原生录音/转写组件与国内加速离线语音模型；提供本机双轨实时录音（含系统声音静音与异常告警）、离线语音转写与声纹识别、带出处结构化纪要（可人工修订）与时间轴双轨原声回放、长会议逐字稿分页与跨页出处定位、录音重点标记、断点等待自动续跑、待办确认卡片推送飞书任务（重新生成纪要不重复建任务）及 DataHub 会议纪要知识库同步；内置实时会议、纪要审阅推飞书、原话检索溯源、外部音频导入、跨系统跟进 5 个 skill。"
       },
       "icon": "icons/echomind.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/8de1577b19d2aa5f6ef278804f54785f6876e4d2/plugins/echomind",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/76881fdd44b60a2045ac9e093378d381519098cd/plugins/echomind",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/echomind"
@@ -450,6 +450,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.2.2",
+          "publishTimestamp": 1797818135,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "76881fdd44b60a2045ac9e093378d381519098cd",
+            "path": "plugins/echomind"
+          },
+          "engines": {}
+        },
         {
           "version": "0.2.1",
           "publishTimestamp": 1796553421,

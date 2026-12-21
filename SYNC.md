@@ -1,5 +1,26 @@
 # 插件同步记录
 
+## 2026-12-20：登记 EchoMind 会议纪要 0.2.2
+
+新增 `@local/echomind` `0.2.2`，安装来源固定到 Gitee `main` 分支上的提交 `76881fdd44b60a2045ac9e093378d381519098cd`（合并 `wzx/echomind-022` 的提交；插件目录内容与功能提交 `e2446ae` 相同），路径 `plugins/echomind`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-20T17:55:35-08:00`（Unix 秒 `1797818135`）。历史版本 `0.2.1`、`0.2.0`、`0.1.1`、`0.1.0` 保留原提交，插件主页改指新提交。
+
+- EchoMind 会议纪要 `0.2.2`（配套 EchoMind 服务端 `f9b3516` 静态分发已同步上线至 `https://58.87.77.127:8443`）：
+  - **开箱零配置安装原生组件与国内加速模型**：`runtime-manifest.json` 升级至 `0.1.2`（补齐 `win32-x64` 两份组件的精确大小与 SHA-256，未登记校验和的制品拒绝盲装）；未填自定义镜像时默认自动从官方服务器 `${serverUrl}/runtime/0.1.2` 下载组件并复用内置根证书严格校验证书；模型默认经本机临时固定 CA 回环桥接从 `${serverUrl}/models` 拉取（支持 `Range` 断点续传，失败时自动回退上游 GitHub Releases）；修复零字节/无执行权误判就绪、`installMissing` 空操作锁卡死、模型探测忽略退出码及 Windows `%LOCALAPPDATA%\EchoMind\models` 探测遗漏。
+  - **跨公司 / 跨账户数据隔离与授权加固**：会议持久化绑定所属 `serverOrigin + accountId + openId`，流水线、知识库同步、通讯录缓存与批量推飞书待办每次外部写入均核验归属，切换公司立即暂停；区分飞书 `401 feishu_signed_out` 与 EchoMind 会话过期；修复清空加入码仍沿用旧公司、授权取消竞态、宿主凭据迁移、凭据域名校验与损坏配置自动备份。
+  - **首次使用可恢复闭环与前端一致性**：持久化 `waiting_binary` / `waiting_models` / `waiting_auth` 状态与参数（重启或点「稍后」不丢首场会议，环境就绪后自动续跑）；开录前、浮条与聊天卡片持续呈现系统声音静音与设备警告；修复录音并发启动锁与超时、录音中误触发重分离、事务性重分离失败回滚、关闭知识库同步竞态及宿主工作区 `session.header.cwd` 读取；设置页统一 5 项环境自检与真实 MB 安装进度，修复 `poke()` 轮询乱序、录音卡/纪要卡/取消待办卡状态过期、本地回放被通讯录 30s 阻塞及音频切片兜底。
+
+### 本次实际验证
+
+- **官方校验**：使用本机客户端内置的 `@deepseek-ai/dsh-plugin-market-index` `0.3.0-rc.4` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、31 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#76881fdd44b60a2045ac9e093378d381519098cd&path:/plugins/echomind`。
+- **源码同步与自动化测试**：已将 `76881fdd44b60a2045ac9e093378d381519098cd` 推送至 GitHub 与 Gitee（`groundhogtang/shanzhi-plugin` 与 `shanzhi_ai/shanzhi-plugin`）；核对包名 `@local/echomind`、版本 `0.2.2`、Markdown/JSON 无内部宿主框架英文名；运行 `node --check client.js` 与 `npm test` **103/103 全部通过**（含新增 38 项回归测试）。
+- **线上服务端与洁净环境真机下载验收**：EchoMind 服务端提交 `f9b3516` 已部署上线至 `https://58.87.77.127:8443`（`/healthz` 返回 `ok: true`，服务端 `vitest` 66/66、`tsc`、`build` 通过）；已实测 `HEAD`、`Range 206` 与路径穿越 `404`；在零配置洁净临时目录下（无 `EchoMind.app`、无 `ECHOMIND_BIN_DIR`、无手动镜像）实测 `binaryManager.installMissing()` 从线上下载双原生组件并校验通过，`transcriberManager.downloadModels()` 经本机固定 CA 回环桥接从线上下载并校验全部 4 份离线模型（199 MB，耗时 348.6s，`ready: true`）。
+- **本机桌面端安装**：已 `npm pack` 产出 `local-echomind-0.2.2.tgz`（35 文件、288.6 kB）并通过 `dsh plugin --profile desktop add` 实机安装至本机小智办公桌面端。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装 `0.2.2`；
+- 真实飞书浏览器 OAuth 授权、真实双轨会议录音、macOS TCC 权限弹窗以及 Windows x64 实机全链路联调。
+
 ## 2026-12-18：登记公文模板写作 0.1.0
 
 新增插件 `@local/gongwen-template` `0.1.0`（图标 `icons/gongwen-template.svg`），安装来源固定到 Gitee `main` 分支上的提交 `1d9852ddd059ab7a81c5673f81e493c67315ca66`（合并 `wzx/gongwen-template` 的提交；插件目录内容与功能提交 `8d15e66` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-18T04:24:57-08:00`（Unix 秒 `1797596697`）。
