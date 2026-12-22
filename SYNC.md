@@ -1,5 +1,25 @@
 # 插件同步记录
 
+## 2026-12-21：登记公文模板写作 0.1.5
+
+新增 `@local/gongwen-template` `0.1.5`，安装来源固定到 Gitee `main` 分支上的提交 `dfd4fbc7ee345839718837afda36d1bab09f10d2`（合并 `wzx/gongwen-template-0.1.5` 的提交；插件目录内容与功能提交 `761939e` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-21T19:13:43-08:00`（Unix 秒 `1797909223`）。历史版本 `0.1.0` 保留原提交 `1d9852ddd059ab7a81c5673f81e493c67315ca66`，插件主页改指新提交。
+
+- 公文模板写作 `0.1.5`：
+  - **个人模板库重构与内联预览体验**：全新打磨「设置 → 公文模板库」、插件详情页与弹窗管理面板（深色/浅色原生宿主设计令牌融合），支持搜索、文种筛选胶囊、点击行展开实时字段权限芯片（人工填写/AI 撰写/正文区）、一键发起起草、标注/成稿双模式预览（内置右侧栏 Word 预览 + 本机 Word/WPS 打开，20 份 LRU 有界缓存保护活跃句柄与文件锁）及原生 `<dialog>` 确认删除；修复切账号后回车搜索清空残留旧缓存、跨搜索重置文种筛选及导入保存后兄弟列表/角标未刷新问题。
+  - **识别核对卡、写作补充核对卡与公文版式兜底**：识别核对卡折叠展示固定版式与排版空行、中文角色名与双模式预览，并按宿主别名规则归一化临时字段键避免满 12 字段误锁预览；写作补充核对卡拆出「更多选填人工项」折叠区（待补填时默认折叠、结果卡点修改时默认展开、打字不跳组）；渲染层按实际段落独立性与单元格祖先自动补全独立主送末尾 `：` 及非空抄送 `抄送：` / `。`，显式 `抄送：{{cc}}。` 等在抄送为空或纯前缀时整段清空不留残留。
+  - **宿主代理兼容与可靠性闭环**：修复 Cordis v4 每次读取返回新 Proxy 导致的误重置与会话校验失配、`conversation.chat.turnTail` 注入 `sessionId`、网络超时误报登录失效、多槽位局部编辑误覆盖同键必填约束以及模型直接生成后未刷新对话轮次归属等问题。
+
+### 本次实际验证
+
+- **官方校验**：使用本机客户端内置的 `@deepseek-ai/dsh-plugin-market-index` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、32 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#dfd4fbc7ee345839718837afda36d1bab09f10d2&path:/plugins/gongwen-template`。
+- **源码同步与自动化测试**：已将 `dfd4fbc7ee345839718837afda36d1bab09f10d2` 推送至 GitHub（`shanzhi-digital/shanzhi-plugin`）与 Gitee（`groundhogtang/shanzhi-plugin` / `shanzhi_ai/shanzhi-plugin`）；核对包名 `@local/gongwen-template`、版本 `0.1.5`、Markdown/JSON 无内部宿主框架英文名；运行 `node --check client.js`、`npm test` **121/121 全部通过**（含新增 67 项单测与双路独立代码审查整改回归用例）。
+- **真机端到端验收与本机安装**：已在小智办公桌面端（`WorkStudio 0.2.3-alpha.3`）连接线上 Gamma 后端（`https://132.232.203.59`）实机跑通新版模板库 UI、导入红头请示与标注/成稿双模式右侧栏 Word 预览入库、设置页模板预览与一键起草、`WAITING_USER` 人工补填生成成品与右侧栏查看及 `<dialog>` 删除清理全链路；双路审查整改后已复测红头请示有无抄送渲染，并重新 `npm pack` 产出 `local-gongwen-template-0.1.5.tgz`（18 文件、63.3 kB、零外部依赖）覆盖安装至 `~/.dsh/profiles/desktop`。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装或升级至 `0.1.5`；
+- 审查整改重装后在 Windows 实机及 Word/WPS 视觉分页上的完整复测。
+
 ## 2026-12-20：登记 EchoMind 会议纪要 0.2.2
 
 新增 `@local/echomind` `0.2.2`，安装来源固定到 Gitee `main` 分支上的提交 `76881fdd44b60a2045ac9e093378d381519098cd`（合并 `wzx/echomind-022` 的提交；插件目录内容与功能提交 `e2446ae` 相同），路径 `plugins/echomind`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-20T17:55:35-08:00`（Unix 秒 `1797818135`）。历史版本 `0.2.1`、`0.2.0`、`0.1.1`、`0.1.0` 保留原提交，插件主页改指新提交。

@@ -555,12 +555,12 @@
       "name": "@local/gongwen-template",
       "title": { "en": "Official Document Template Writer", "zh": "公文模板写作" },
       "description": {
-        "en": "Pure Node.js official document template writing plugin (zero Python or external runtime dependencies) synced to AIReady personal templates via the host device session: parses customer .docx red-head templates, historical exemplars, and fixed-cell forms locally; strips old body/comments/revisions and unapproved images (opt-in visual assets) into a sanitized clean master without retaining source files; provides interactive review and missing-field supplement cards, 4 small-model-friendly tools with hard user-only locks on document numbers/dates, and local-only .docx output with delivery integrity audit. Includes 1 built-in skill.",
-        "zh": "纯 Node.js 零外部依赖的公文模板写作插件，直接复用小智办公 AIReady 设备会话同步云端个人模板库：本机解析客户 .docx 红头模板、历史范文与固定表单，清除旧正文/批注/修订与未勾选图片（默认全剥离防公章误传）编译为干净母版且不留存来样；提供模板识别核对卡、缺项补充卡与 4 个适配本地化中小模型的极简工具（文号/日期硬锁人工填写），生成的公文成品仅存本机并附完整结构与残留自检；内置 1 个业务 skill。"
+        "en": "Pure Node.js official document template writing plugin (zero Python or external runtime dependencies) synced to AIReady personal templates via the host device session: manages templates in Settings and the plugin page with search, document-type filters, live field chips, one-click drafting, dual-mode (annotated/clean) right-sidebar Word or external Word/WPS preview, and confirmation-guarded deletion; parses customer .docx red-head templates, historical exemplars, and fixed-cell forms locally into sanitized clean masters without retaining source files; provides collapsible review cards, supplement cards with optional manual-field sections, context-aware addressee/cc punctuation, 4 small-model-friendly tools with hard user-only locks on document numbers/dates, and local-only .docx output with delivery audit. Includes 1 built-in skill.",
+        "zh": "纯 Node.js 零外部依赖的公文模板写作插件，直接复用小智办公 AIReady 设备会话同步云端个人模板库：支持在设置与插件页统一管理模板（搜索、文种筛选、展开查看字段权限芯片、一键起草、标注/成稿双模式右侧栏或 Word/WPS 预览及确认删除）；本机解析客户 .docx 红头模板、历史范文与固定表单，剥离旧正文/批注/修订与未勾选图片编译为干净母版且不留存来样；提供折叠式识别核对卡、含选填人工项折叠区的补充卡、主送/抄送标点自动兜底及 4 个适配本地化中小模型的极简工具（文号/日期硬锁人工填写），成品仅存本机并附完整结构自检；内置 1 个业务 skill。"
       },
       "icon": "icons/gongwen-template.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/1d9852ddd059ab7a81c5673f81e493c67315ca66/plugins/gongwen-template",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/dfd4fbc7ee345839718837afda36d1bab09f10d2/plugins/gongwen-template",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/gongwen-template"
@@ -571,6 +571,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.1.5",
+          "publishTimestamp": 1797909223,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "dfd4fbc7ee345839718837afda36d1bab09f10d2",
+            "path": "plugins/gongwen-template"
+          },
+          "engines": {}
+        },
         {
           "version": "0.1.0",
           "publishTimestamp": 1797596697,
