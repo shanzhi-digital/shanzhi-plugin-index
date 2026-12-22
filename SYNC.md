@@ -1,5 +1,25 @@
 # 插件同步记录
 
+## 2026-12-21：登记公文模板写作 0.1.6
+
+新增 `@local/gongwen-template` `0.1.6`，安装来源固定到 Gitee `main` 分支上的提交 `475991b2d7012650dbb047008c1823c03c608a25`（合并 `wzx/gongwen-template-0.1.6` 的提交；插件目录内容与功能提交 `a589d1b` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-21T22:04:49-08:00`（Unix 秒 `1797919489`）。历史版本 `0.1.5`、`0.1.0` 保留原提交，插件主页改指新提交。
+
+- 公文模板写作 `0.1.6`（基于 106 份全网真实公文与高校表单语料压测驱动的识别增强与安全加固）：
+  - **野生公文与高校红头识别增强**：支持全角 `×`/下划线日期与文号占位符（如 `20××年×月×日`、`成体××〔20××〕×号`）、空格手工缩进右对齐落款（保留缩进空白）、版头表格内发文字号、顶部红字大号文本框单位红头（排除普通黑字正文防历史残留绕过）、独立成行「签发人：XXX」以及落款后纯占位符附件样例保守清理。
+  - **版头受限要素与发文稿纸/审批单增强**：新增 `copy_no`（份号）、`secret_level`（密级和保密期限）、`urgency`（紧急程度）三项可选且硬锁 `user_only` 字段（主文档与页眉同步识别且优先于页码判定，前后端同步拦截英文规范标签改名并保留已有必填设置）；固定表单表头不再误判为可填标题，大幅扩充发文稿纸/审批单两列与单格栏目标签及只读签批保护词表（补齐版记全列签批检查、两段拆分签批及冒号后 `<w:sym>` / VML 图形签名清除）。
+  - **核对卡批量清理与非页码域精准诊断**：核对卡待确认段落新增「全部设为清除历史 / 本页待确认全部清除」按钮并支持逐项撤回，持久化后重载失败时进入 `stale` 锁定态禁止错位确认；跨 run 拼接完整 Word 域指令校验，并在严格白名单内提示具体域类型（如 `TOC/PAGEREF`、`DATE`），杜绝文档字符泄露。
+
+### 本次实际验证
+
+- **官方校验**：使用本机客户端内置的 `@deepseek-ai/dsh-plugin-market-index` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、33 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#475991b2d7012650dbb047008c1823c03c608a25&path:/plugins/gongwen-template`。
+- **源码同步、双路独立审查与自动化测试**：已将 `475991b2d7012650dbb047008c1823c03c608a25` 推送至 GitHub（`shanzhi-digital/shanzhi-plugin`）与 Gitee（`groundhogtang/shanzhi-plugin` / `shanzhi_ai/shanzhi-plugin`）；经两路只读独立交叉审查并完成 6 项 P1/P2 闭环整改；核对包名 `@local/gongwen-template`、版本 `0.1.6`、Markdown/JSON 无内部宿主框架英文名；运行 `node --check client.js`、`npm test` **148/148 全部通过**。
+- **106 份全网真实语料回归对比与本机安装**：在 106 份去重真实文档（97 `.docx` + 9 `.doc`，覆盖多所高校红头模板、高校发文稿纸/审批单与开源中文公文库）上复测，高校红头零人工直出率由 `0/6` 提升至 `6/6 (100%)`，全语料零人工直出率由 `30.0%` 提升至 `42.2%`，高校稿纸/审批单待确认段落数由 `133` 降至 `35`（`-73.7%`），双模式预览与渲染审计 `86/86` 通过，0 崩溃、0 历史指纹泄露；已 `npm pack` 产出 `local-gongwen-template-0.1.6.tgz`（18 文件、68.4 kB、零外部依赖）并覆盖安装至 `~/.dsh/profiles/desktop`。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装或升级至 `0.1.6`；
+- `0.1.6` 在桌面端实机 UI 交互与 Windows Word/WPS 视觉分页上的二次实测。
+
 ## 2026-12-21：登记公文模板写作 0.1.5
 
 新增 `@local/gongwen-template` `0.1.5`，安装来源固定到 Gitee `main` 分支上的提交 `dfd4fbc7ee345839718837afda36d1bab09f10d2`（合并 `wzx/gongwen-template-0.1.5` 的提交；插件目录内容与功能提交 `761939e` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-21T19:13:43-08:00`（Unix 秒 `1797909223`）。历史版本 `0.1.0` 保留原提交 `1d9852ddd059ab7a81c5673f81e493c67315ca66`，插件主页改指新提交。

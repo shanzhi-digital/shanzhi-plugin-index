@@ -560,7 +560,7 @@
       },
       "icon": "icons/gongwen-template.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/dfd4fbc7ee345839718837afda36d1bab09f10d2/plugins/gongwen-template",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/475991b2d7012650dbb047008c1823c03c608a25/plugins/gongwen-template",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/gongwen-template"
@@ -571,6 +571,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.1.6",
+          "publishTimestamp": 1797919489,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "475991b2d7012650dbb047008c1823c03c608a25",
+            "path": "plugins/gongwen-template"
+          },
+          "engines": {}
+        },
         {
           "version": "0.1.5",
           "publishTimestamp": 1797909223,
