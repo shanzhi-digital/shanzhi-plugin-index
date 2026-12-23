@@ -555,12 +555,12 @@
       "name": "@local/gongwen-template",
       "title": { "en": "Official Document Template Writer", "zh": "公文模板写作" },
       "description": {
-        "en": "Pure Node.js official document template writing plugin (zero Python or external runtime dependencies) synced to AIReady personal templates via the host device session: manages templates in Settings and the plugin page with search, document-type filters, live field chips, one-click drafting, dual-mode (annotated/clean) right-sidebar Word or external Word/WPS preview, and confirmation-guarded deletion; parses customer .docx red-head templates, historical exemplars, and fixed-cell forms locally into sanitized clean masters without retaining source files; provides collapsible review cards, supplement cards with optional manual-field sections, context-aware addressee/cc punctuation, 4 small-model-friendly tools with hard user-only locks on document numbers/dates, and local-only .docx output with delivery audit. Includes 1 built-in skill.",
-        "zh": "纯 Node.js 零外部依赖的公文模板写作插件，直接复用小智办公 AIReady 设备会话同步云端个人模板库：支持在设置与插件页统一管理模板（搜索、文种筛选、展开查看字段权限芯片、一键起草、标注/成稿双模式右侧栏或 Word/WPS 预览及确认删除）；本机解析客户 .docx 红头模板、历史范文与固定表单，剥离旧正文/批注/修订与未勾选图片编译为干净母版且不留存来样；提供折叠式识别核对卡、含选填人工项折叠区的补充卡、主送/抄送标点自动兜底及 4 个适配本地化中小模型的极简工具（文号/日期硬锁人工填写），成品仅存本机并附完整结构自检；内置 1 个业务 skill。"
+        "en": "Pure Node.js official document template writing plugin (zero Python or external runtime dependencies) synced to AIReady personal templates via the host device session: manages templates in Settings and the plugin page with search, document-type filters, live field chips, one-click drafting, dual-mode (annotated/clean) right-sidebar Word or external Word/WPS preview, and confirmation-guarded deletion; parses customer .docx red-head templates, historical exemplars, and fixed-cell forms locally into sanitized clean masters without retaining source files; provides collapsible review cards, supplement cards with optional manual-field sections, context-aware addressee/cc punctuation, 4 small-model-friendly tools with hard user-only locks on document numbers/dates, and local-only .docx output with delivery audit plus an automatic check of red-line and page-number positions on the first two pages. Includes 1 built-in skill.",
+        "zh": "纯 Node.js 零外部依赖的公文模板写作插件，直接复用小智办公 AIReady 设备会话同步云端个人模板库：支持在设置与插件页统一管理模板（搜索、文种筛选、展开查看字段权限芯片、一键起草、标注/成稿双模式右侧栏或 Word/WPS 预览及确认删除）；本机解析客户 .docx 红头模板、历史范文与固定表单，剥离旧正文/批注/修订与未勾选图片编译为干净母版且不留存来样；提供折叠式识别核对卡、含选填人工项折叠区的补充卡、主送/抄送标点自动兜底及 4 个适配本地化中小模型的极简工具（文号/日期硬锁人工填写），成品仅存本机并附完整结构自检，导入和生成时自动比对前两页的红线与页码位置；内置 1 个业务 skill。"
       },
       "icon": "icons/gongwen-template.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/475991b2d7012650dbb047008c1823c03c608a25/plugins/gongwen-template",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/dc1689f331cec0159278319ff50cad4041ef5680/plugins/gongwen-template",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/gongwen-template"
@@ -571,6 +571,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.1.7",
+          "publishTimestamp": 1797991349,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "dc1689f331cec0159278319ff50cad4041ef5680",
+            "path": "plugins/gongwen-template"
+          },
+          "engines": {}
+        },
         {
           "version": "0.1.6",
           "publishTimestamp": 1797919489,
