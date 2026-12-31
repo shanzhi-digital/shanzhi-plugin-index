@@ -649,6 +649,52 @@
           "engines": {}
         }
       ]
+    },
+    {
+      "name": "@beacon-ai-labs/dsh-explore",
+      "title": {
+        "en": "DSH Explore",
+        "zh": "DSH Explore 互动作品库"
+      },
+      "description": {
+        "en": "Find examples in chat, try 3D scenes and charts in the sidebar, and draft a prompt with creator credits on supported projects.",
+        "zh": "在对话中查找互动作品，在侧栏试玩 3D 场景和图表。支持改编的作品可生成带作者和来源的提示词草稿。"
+      },
+      "author": "Beacon AI Labs",
+      "homepage": "https://dshapp.ai/plugin",
+      "repository": {
+        "url": "https://github.com/beacon-ai-labs/dsh-explore"
+      },
+      "icon": "https://dshapp.ai/mark.svg",
+      "metadata": {
+        "category": "development",
+        "keywords": [
+          "DSH Explore",
+          "dsh-explore",
+          "AI gallery",
+          "interactive projects",
+          "3D",
+          "创意编程",
+          "互动作品",
+          "图表",
+          "改编"
+        ],
+        "labels": [
+          "third-party"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.6.22",
+          "publishTimestamp": 1798704569,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.4.0-rc.1 || 0.4.0-rc.2"
+          }
+        }
+      ]
     }
   ]
 }
